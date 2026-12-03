@@ -43,3 +43,11 @@ def test_rich_console(live_render):
     live_render.style = "red"
     rich_console = live_render.__rich_console__(Console(), options)
     assert [Segment("my string", Style.parse("red"))] == list(rich_console)
+
+
+def test_last_render_height():
+    live_render = LiveRender(renderable="line 1\nline 2\nline 3")
+    assert live_render.last_render_height == 0
+    console = Console(width=40, height=25, force_terminal=True)
+    list(console.render(live_render))
+    assert live_render.last_render_height == 3
